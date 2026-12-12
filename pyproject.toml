@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "roadster-rl"
+version = "0.4.0"
+description = "Roadster ramp physics and reinforcement learning laboratory"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24,<3", "gymnasium>=1.0,<2", "fastapi>=0.115,<1", "uvicorn>=0.30,<1", "stable-baselines3>=2.4,<3", "torch>=2.2,<3", "pydantic>=2.9,<3"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "httpx>=0.27,<1"]
+
+[project.scripts]
+roadster-train = "roadster_sim.train:main"
+
+[tool.setuptools.packages.find]
+include = ["roadster_sim*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B023"]

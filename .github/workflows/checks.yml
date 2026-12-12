@@ -1,0 +1,21 @@
+name: Checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: astral-sh/setup-uv@v6
+      - run: npm ci
+      - run: npm run build
+      - run: uv sync --locked --extra dev
+      - run: uvx ruff@0.17.8 check
+      - run: uvx ruff@0.17.8 format --check
+      - run: uv run --frozen --extra dev python -m pytest -q
