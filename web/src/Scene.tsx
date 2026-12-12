@@ -2,9 +2,9 @@ import { useEffect, useRef } from "react";
 import * as T from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
-import { createVapor } from "./roadsterVapor";
-import { buildRoadster, poseRoadster } from "./roadsterModel";
-import type { RoadsterConfig, RoadsterFrame } from "./roadsterTypes";
+import { createVapor } from "./vapor";
+import { buildRoadster, poseRoadster } from "./model";
+import type { RoadsterConfig, RoadsterFrame } from "./types";
 
 export default function RoadsterScene({
   config,

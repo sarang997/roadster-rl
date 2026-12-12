@@ -1,5 +1,5 @@
 import * as T from "three";
-import type { RoadsterConfig, RoadsterFrame } from "./roadsterTypes";
+import type { RoadsterConfig, RoadsterFrame } from "./types";
 
 const wheelNames = ["FL", "FR", "RL", "RR"];
 type Rig = { carrier: T.Group; rotor: T.Group; rest: number };

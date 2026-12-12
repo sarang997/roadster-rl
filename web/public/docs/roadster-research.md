@@ -52,7 +52,7 @@ The curved contact surface is an analytic finite half-cylinder, with a floor ben
 
 Propellant consumption uses equivalent thrust divided by equivalent exhaust velocity. Attitude torque is charged against the same budget using a provisional moment arm. The model assumes regulated constant thrust until gas exhaustion; it does **not** solve tank pressure decay, adiabatic cooling, flow choking or nozzle interactions. See [NASA's rocket thrust equation](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/rocket-thrust-equation/) and [specific impulse explanation](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/specific-impulse/) for the underlying force/mass-flow relation.
 
-Other omissions: measured tire slip curves, measured wheel inertia, multi-link suspension kinematics, structural flexibility, active aero deployment dynamics, battery state and heat, fan power/flow maps, crosswinds, thrust delays, actuator bandwidth and an identified ten-nozzle allocation matrix. Rendered support beams, lights and distant terrain are scenery. The ramp contact surface is thin and one-sided. High-speed tunnelling outside the intended operating envelope is not ruled out by the present tests.
+Other omissions: measured tire slip curves, measured wheel inertia, multi-link suspension kinematics, structural flexibility, active aero deployment dynamics, battery state and heat, fan power/flow maps, crosswinds, thrust delays, actuator bandwidth and an identified ten-nozzle allocation matrix. Rendered support beams, lights and distant terrain are scenery. The ramp has an estimated 14 cm deck with edge and underside contact. High-speed tunnelling outside the intended operating envelope is not ruled out by the present tests.
 
 The exterior is a procedural visual approximation. It has modeled wheel arches, wheels/spokes, a faceted body and greenhouse, lamps, sills, a rear wing/diffuser and illustrative jets. The decorative exhaust meshes are **not** a verified nozzle diagram. A GLB export preserves the visual model, not the physics.
 
@@ -92,4 +92,4 @@ PPO uses 128 × 128 MLPs, 512-step batches of experience, minibatches of 128, fi
 
 ## Run and train
 
-Run `npm run build` and `uv run python -m roadster_sim.server` from the repository root after setup. Open http://127.0.0.1:8000. See the project README for training instructions.
+Run `npm --prefix web run build` and `uv run python -m roadster_sim.server` from the repository root after setup. Open http://127.0.0.1:8000. See the project README for training instructions.

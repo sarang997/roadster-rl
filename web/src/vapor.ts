@@ -1,5 +1,5 @@
 import * as T from "three";
-import type { RoadsterConfig, RoadsterFrame } from "./roadsterTypes";
+import type { RoadsterConfig, RoadsterFrame } from "./types";
 
 // Normalized outputs in the simulator's body axes. Older captures have
 // regulated pressure until exhaustion but no partial final-step telemetry.

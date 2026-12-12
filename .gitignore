@@ -8,11 +8,9 @@ __pycache__/
 runs/
 .DS_Store
 *.tsbuildinfo
-archived-runs/
 .ruff_cache/
 .env
 .env.*
 *.log
 *.mp4
-exports/
 coverage/

@@ -12,9 +12,10 @@ jobs:
         with:
           node-version: 22
           cache: npm
+          cache-dependency-path: web/package-lock.json
       - uses: astral-sh/setup-uv@v6
-      - run: npm ci
-      - run: npm run build
+      - run: npm --prefix web ci
+      - run: npm --prefix web run build
       - run: uv sync --locked --extra dev
       - run: uvx ruff@0.17.8 check
       - run: uvx ruff@0.17.8 format --check

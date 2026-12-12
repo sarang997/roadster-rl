@@ -43,8 +43,8 @@ def create_app(run_dir=None):
     def redirect():
         return RedirectResponse("/")
 
-    if (ROOT / "dist/index.html").is_file():
-        app.mount("/", StaticFiles(directory=ROOT / "dist", html=True))
+    if (ROOT / "web/dist/index.html").is_file():
+        app.mount("/", StaticFiles(directory=ROOT / "web/dist", html=True))
     return app
 
 

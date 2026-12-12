@@ -19,6 +19,8 @@ from .env import LESSONS, PAD_DISTANCE, SCHEMA, rollout
 from .physics import ACTIONS, RoadsterConfig
 from .train import atomic_json
 
+POLICIES = Path(__file__).resolve().parents[1] / "policies"
+
 
 class Request(BaseModel):
     model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
@@ -418,12 +420,7 @@ def create_router(root):
                     raise ValueError(
                         "The learned ramp policy requires the full ramp lesson."
                     )
-                path = (
-                    Path(__file__).resolve().parents[1]
-                    / "examples"
-                    / "roadster-learned"
-                    / "policy-v4.json"
-                )
+                path = POLICIES / "cem.json"
                 if body.controller == "search":
                     if service.current is None:
                         raise ValueError("Train a search policy first.")
@@ -447,13 +444,8 @@ def create_router(root):
                 if body.controller == "example":
                     if body.lesson != "ramp":
                         raise ValueError("The example PPO policy uses the full ramp.")
-                    path = (
-                        Path(__file__).resolve().parents[1]
-                        / "examples"
-                        / "roadster-assisted"
-                        / "best.zip"
-                    )
-                    meta = json.loads(path.with_name("metadata.json").read_text())
+                    path = POLICIES / "assisted-ppo.zip"
+                    meta = json.loads(path.with_suffix(".json").read_text())
                     if meta["schema"] != SCHEMA or not path.is_file():
                         raise ValueError(
                             "Example checkpoint is unavailable for this version."

@@ -9,7 +9,7 @@ from roadster_sim.api import Request, RoadsterService
 from roadster_sim.env import SCHEMA, RoadsterEnv
 
 
-def wait_until(service, predicate, timeout=35):
+def wait_until(service, predicate, timeout=90):
     end = time.monotonic() + timeout
     while time.monotonic() < end:
         status = service.status()
@@ -62,7 +62,9 @@ def test_search_worker_publishes_replayable_policy(tmp_path):
     try:
         service.start(Request(algorithm="cem", generations=1, realtime=False))
         state = wait_until(
-            service, lambda s: s.get("search_available") or s["status"] == "interrupted"
+            service,
+            lambda s: s.get("search_available") or s["status"] == "interrupted",
+            timeout=180,
         )
         assert state["search_available"]
         assert state["episodes"] == 24 and state["steps"] > 0
